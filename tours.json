@@ -1,72 +1,142 @@
 [
   {
-    "isim": "Villa Lavin",
-    "kategori": "emlak",
-    "aciklama": "Modern mimari ve lüks detaylarla tasarlanmış dış ve iç mekan sanal turu.",
-    "puan": "5.0",
-    "lat": "37.8307392",
-    "lng": "32.4460546",
-    "resim": "https://tur.metgeo360.com/villa/thumb.jpg",
-    "url": "https://tur.metgeo360.com/villa/index.htm"
-  },
-  {
+    "id": "bubblebee",
     "isim": "Bubble Bee Tea & Coffee",
+    "kisa": "Bubble Bee",
     "kategori": "isletme",
-    "aciklama": "Bubble Bee Tea & Coffee mekan içi 360 derece interaktif sanal tur.",
-    "puan": "5.0",
-    "lat": "37.867054",
-    "lng": "32.461918",
+    "tip": "Kafe",
+    "sehir": "Konya",
+    "aciklama": "Kış bahçesinde masaların arasından geçin, ardından kahve barına ve iç salona uğrayın.",
+    "lat": 37.867054,
+    "lng": 32.461918,
+    "url": "https://tur.metgeo360.com/bubblebee/index.html",
     "resim": "https://tur.metgeo360.com/bubblebee/kapak.jpg",
-    "url": "https://tur.metgeo360.com/bubblebee/index.html"
+    "kart": "assets/bubblebee/kart.webp",
+    "panorama": {
+      "klasor": "assets/bubblebee",
+      "yon": 9,
+      "egim": 3,
+      "aci": 93
+    }
   },
   {
-    "isim": "Aydın Şehircilik",
-    "kategori": "kurumsal",
-    "aciklama": "Aydın Şehircilik ofis ve çalışma alanları 360 derece sanal turu.",
-    "puan": "5.0",
-    "lat": "37.853712",
-    "lng": "32.515002",
-    "resim": "https://tur.metgeo360.com/aydinsehircilik/kapak.jpg",
-    "url": "https://tur.metgeo360.com/aydinsehircilik/index.html"
+    "id": "villa",
+    "isim": "Villa Lavin",
+    "kisa": "Villa Lavin",
+    "kategori": "emlak",
+    "tip": "Emlak",
+    "sehir": "Konya",
+    "aciklama": "Villanın bahçesini, girişini ve katlarını oda oda gezin.",
+    "lat": 37.8307392,
+    "lng": 32.4460546,
+    "url": "https://tur.metgeo360.com/villa/index.htm",
+    "resim": "https://tur.metgeo360.com/villa/kapak.jpg",
+    "kart": "assets/villa/kart.webp",
+    "panorama": {
+      "klasor": "assets/villa",
+      "yon": -15,
+      "egim": 22,
+      "aci": 103
+    }
   },
   {
-    "isim": "Enkay İnşaat",
-    "kategori": "kurumsal",
-    "aciklama": "Enkay İnşaat projeleri 360 derece interaktif sanal tur deneyimi.",
-    "puan": "5.0",
-    "lat": "37.851439",
-    "lng": "32.512867",
-    "resim": "https://tur.metgeo360.com/enkayinsaat/kapak.jpg",
-    "url": "https://tur.metgeo360.com/enkayinsaat/index.html"
-  },
-  {
-    "isim": "Kağıthane Pilavcısı",
-    "kategori": "isletme",
-    "aciklama": "Kağıthane Pilavcısı 360 derece interaktif sanal tur deneyimi.",
-    "puan": "5.0",
-    "lat": "37.947577",
-    "lng": "32.497655",
-    "resim": "https://tur.metgeo360.com/kagithane/kapak.jpg",
-    "url": "https://tur.metgeo360.com/kagithane/index.html"
-  },
-  {
-    "isim": "Özel Neşeli Saatler Gündüz Bakımevi",
-    "kategori": "egitim",
-    "aciklama": "Özel Neşeli Saatler Gündüz Bakımevi 360 derece sanal turu.",
-    "puan": "5.0",
-    "lat": "37.902048",
-    "lng": "32.477227",
-    "resim": "https://tur.metgeo360.com/neselisaatler/kapak.jpg",
-    "url": "https://tur.metgeo360.com/neselisaatler/index.html"
-  },
-  {
+    "id": "bluediamond",
     "isim": "Blue Diamond",
+    "kisa": "Blue Diamond",
     "kategori": "magaza",
-    "aciklama": "Akköylüler Kuyumculuk Entepe Mağazası 360 derece sanal turu.",
-    "puan": "5.0",
-    "lat": "37.886596",
-    "lng": "32.500916",
+    "tip": "Mağaza",
+    "sehir": "Konya",
+    "aciklama": "Akköylüler Kuyumculuk Entepe mağazasındaki vitrinleri ve takı koleksiyonlarını yakından inceleyin.",
+    "lat": 37.886596,
+    "lng": 32.500916,
+    "url": "https://tur.metgeo360.com/bluediamond/index.htm",
     "resim": "https://tur.metgeo360.com/bluediamond/kapak.jpg",
-    "url": "https://tur.metgeo360.com/bluediamond/index.htm"
+    "kart": "assets/bluediamond/kart.webp",
+    "panorama": {
+      "klasor": "assets/bluediamond",
+      "yon": 159,
+      "egim": 0,
+      "aci": 98
+    }
+  },
+  {
+    "id": "aydinsehircilik",
+    "isim": "Aydın Şehircilik",
+    "kisa": "Aydın Şehircilik",
+    "kategori": "kurumsal",
+    "tip": "Kurumsal",
+    "sehir": "Konya",
+    "aciklama": "Karşılama alanından lobiye geçin ve mimari maketi farklı açılardan inceleyin.",
+    "lat": 37.853712,
+    "lng": 32.515002,
+    "url": "https://tur.metgeo360.com/aydinsehircilik/index.html",
+    "resim": "https://tur.metgeo360.com/aydinsehircilik/kapak.jpg",
+    "kart": "assets/aydinsehircilik/kart.webp",
+    "panorama": {
+      "klasor": "assets/aydinsehircilik",
+      "yon": 18,
+      "egim": -5,
+      "aci": 97
+    }
+  },
+  {
+    "id": "kagithane",
+    "isim": "Kağıthane Pilavcısı",
+    "kisa": "Kağıthane Pilavcısı",
+    "kategori": "isletme",
+    "tip": "Restoran",
+    "sehir": "Konya",
+    "aciklama": "Sokaktan başlayıp açık oturma alanını ve restoranın içini gezin.",
+    "lat": 37.947577,
+    "lng": 32.497655,
+    "url": "https://tur.metgeo360.com/kagithane/index.html",
+    "resim": "https://tur.metgeo360.com/kagithane/kapak.jpg",
+    "kart": "assets/kagithane/kart.webp",
+    "panorama": {
+      "klasor": "assets/kagithane",
+      "yon": 175,
+      "egim": 2,
+      "aci": 100
+    }
+  },
+  {
+    "id": "neselisaatler",
+    "isim": "Özel Neşeli Saatler Gündüz Bakımevi",
+    "kisa": "Neşeli Saatler",
+    "kategori": "egitim",
+    "tip": "Eğitim",
+    "sehir": "Konya",
+    "aciklama": "Ön bahçeyi, sınıfları, yemekhaneyi ve oyun alanlarını gezin.",
+    "lat": 37.902048,
+    "lng": 32.477227,
+    "url": "https://tur.metgeo360.com/neselisaatler/index.html",
+    "resim": "https://tur.metgeo360.com/neselisaatler/kapak.jpg",
+    "kart": "assets/neselisaatler/kart.webp",
+    "panorama": {
+      "klasor": "assets/neselisaatler",
+      "yon": 24,
+      "egim": -7,
+      "aci": 100
+    }
+  },
+  {
+    "id": "enkayinsaat",
+    "isim": "Enkay İnşaat",
+    "kisa": "Enkay İnşaat",
+    "kategori": "kurumsal",
+    "tip": "Kurumsal",
+    "sehir": "Konya",
+    "aciklama": "Ofisin girişinden karşılama alanına ve yönetim odalarına geçin.",
+    "lat": 37.851439,
+    "lng": 32.512867,
+    "url": "https://tur.metgeo360.com/enkayinsaat/index.html",
+    "resim": "https://tur.metgeo360.com/enkayinsaat/kapak.jpg",
+    "kart": "assets/enkayinsaat/kart.webp",
+    "panorama": {
+      "klasor": "assets/enkayinsaat",
+      "yon": 151,
+      "egim": -3,
+      "aci": 104
+    }
   }
 ]

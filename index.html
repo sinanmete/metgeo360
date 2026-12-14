@@ -1,530 +1,126 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
 <head>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-2BCTTB5Z22"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-2BCTTB5Z22');
-    </script>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    
-    <title>MetGeo360 | Coğrafi Bilgi Portalı</title>
-    <meta name="description" content="Sanal Konya Turu ve Türkiye'yi kapsayan dijital harita ve 360 derece sanal tur platformu.">
-    <meta property="og:title" content="MetGeo360 | Sanal Tur ve Coğrafi Bilgi Portalı">
-    <meta property="og:description" content="İşletmeler, projeler ve 360 derece sanal turları harita üzerinde keşfedin.">
-    <meta property="og:image" content="logo.png">
-    <meta property="og:type" content="website">
-    
-    <link rel="icon" type="image/png" href="logo.png" />
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
-
-    <script src='https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.js'></script>
-    <link href='https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.css' rel='stylesheet' />
-
-    <style>
-        /* TEMEL AYARLAR */
-        :root {
-            --primary: #F89714;
-            --primary-hover: #ffad3b;
-            --bg-glass: rgba(12, 12, 12, 0.88); /* Daha tok ve okunabilir arka plan */
-            --border-glass: rgba(255, 255, 255, 0.08);
-            --text-main: #f1f1f1;
-            --text-muted: #9e9e9e;
-        }
-        body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #000; font-family: 'Outfit', sans-serif; }
-        #map { height: 100%; width: 100%; }
-        
-        /* İkon hizalamaları için genel ayar */
-        .material-symbols-outlined { font-size: 18px; vertical-align: middle; margin-right: 6px; }
-
-        /* --- MARKA LOGOSU --- */
-        .brand-logo {
-            position: absolute; top: 20px; left: 20px; z-index: 10;
-            display: flex; align-items: center; gap: 12px;
-            background: var(--bg-glass); padding: 10px 20px; border-radius: 40px;
-            border: 1px solid var(--border-glass);
-            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-            box-shadow: 0 8px 25px rgba(0,0,0,0.6); color: var(--text-main); font-size: 15px; letter-spacing: 1.5px;
-        }
-        .brand-logo img { height: 24px; width: auto; }
-        .brand-logo b { color: var(--primary); font-weight: 800; }
-
-        /* --- GİRİŞ EKRANI (MODAL) --- */
-        #intro-overlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.90); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-            z-index: 9999; display: flex; justify-content: center; align-items: center;
-            opacity: 1; transition: opacity 0.5s ease; cursor: pointer;
-        }
-        .intro-box {
-            background: #111; border: 1px solid #333; padding: 40px;
-            max-width: 550px; width: 85%; text-align: center; color: var(--text-main);
-            position: relative; box-shadow: 0 25px 60px rgba(0,0,0,0.8); border-radius: 16px; cursor: default;
-        }
-        .intro-close { position: absolute; top: 15px; right: 20px; font-size: 32px; color: #666; cursor: pointer; transition: 0.2s; font-weight: 300; line-height: 1; }
-        .intro-close:hover { color: var(--primary); }
-        .intro-title { color: var(--primary); font-size: 22px; margin-top: 0; margin-bottom: 20px; letter-spacing: 2px; font-weight: 800; border-bottom: 1px solid #222; padding-bottom: 15px; }
-        .intro-text { font-size: 15px; line-height: 1.6; color: #ccc; margin-bottom: 30px; font-weight: 300; }
-        .intro-text strong { color: #fff; font-weight: 600; }
-        .intro-btn { background: var(--primary); color: #000; border: none; padding: 12px 24px; font-size: 14px; font-family: 'Outfit', sans-serif; font-weight: 600; border-radius: 8px; cursor: pointer; transition: 0.2s; text-transform: uppercase; letter-spacing: 1px; }
-        .intro-btn:hover { background: var(--primary-hover); transform: translateY(-2px); }
-        .intro-footer { font-size: 11px; color: #666; border-top: 1px solid #222; padding-top: 20px; margin-top: 30px; text-transform: uppercase; letter-spacing: 1px; }
-        .intro-contact { color: var(--primary); font-weight: 600; font-size: 16px; margin-top: 8px; display: block; text-decoration: none; letter-spacing: 1px; transition: 0.2s; }
-        .intro-contact:hover { color: #fff; }
-
-        /* --- KONTROL ÇEKMECESİ --- */
-        .sidebar-wrapper {
-            position: absolute; top: 85px; left: 0; z-index: 10; display: flex; align-items: flex-start;
-            transform: translateX(calc(-100% + 40px)); transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
-            height: calc(100vh - 105px); pointer-events: none; 
-        }
-        .sidebar-wrapper.open { transform: translateX(20px); }
-        .sidebar-panel {
-            background: var(--bg-glass); border: 1px solid var(--border-glass); border-radius: 12px; padding: 16px; width: 280px;
-            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 15px 40px rgba(0,0,0,0.6);
-            display: flex; flex-direction: column; height: 100%; box-sizing: border-box; pointer-events: auto;
-        }
-        
-        .sidebar-toggle-btn {
-            background: var(--bg-glass); border: 1px solid var(--border-glass); border-left: none;
-            border-radius: 0 10px 10px 0; color: var(--primary); width: 40px; height: 50px; display: flex; justify-content: center; align-items: center;
-            cursor: pointer; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-            font-size: 20px; margin-top: 15px; box-shadow: 5px 0 20px rgba(0,0,0,0.4); transition: 0.2s; pointer-events: auto;
-        }
-        .sidebar-toggle-btn:hover { background: var(--primary); color: #000; }
-
-        .search-input {
-            width: 100%; padding: 12px 14px; background: rgba(0,0,0,0.5); border: 1px solid #333; color: #fff;
-            border-radius: 8px; outline: none; margin-bottom: 16px; font-family: 'Outfit', sans-serif; box-sizing: border-box; font-size: 14px; transition: 0.2s;
-        }
-        .search-input:focus { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(248, 151, 20, 0.2); }
-        .search-input::placeholder { color: #666; }
-
-        /* Akordiyon Butonlar */
-        .accordion-btn {
-            background: transparent; border: none; border-bottom: 1px solid #333;
-            color: var(--text-main); padding: 12px 4px; width: 100%; text-align: left;
-            cursor: pointer; font-size: 13px; font-weight: 600; letter-spacing: 1px; font-family: 'Outfit', sans-serif;
-            display: flex; justify-content: space-between; align-items: center; transition: 0.2s; margin-bottom: 8px; text-transform: uppercase;
-        }
-        .accordion-btn:hover { color: var(--primary); }
-        .accordion-btn .material-symbols-outlined { margin: 0; font-size: 20px; transition: transform 0.3s; }
-        .category-list.open ~ .accordion-btn .material-symbols-outlined { transform: rotate(180deg); }
-
-        /* Kategoriler Listesi */
-        .category-list { display: none; flex-direction: column; margin-bottom: 10px; max-height: 220px; overflow-y: auto; padding-right: 5px; }
-        .category-list.open { display: flex; }
-        .category-list::-webkit-scrollbar, .project-list::-webkit-scrollbar { width: 5px; }
-        .category-list::-webkit-scrollbar-track, .project-list::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); border-radius: 5px; }
-        .category-list::-webkit-scrollbar-thumb, .project-list::-webkit-scrollbar-thumb { background: #444; border-radius: 5px; }
-        .category-list::-webkit-scrollbar-thumb:hover, .project-list::-webkit-scrollbar-thumb:hover { background: var(--primary); }
-
-        .filter-btn {
-            display: flex; align-items: center; width: 100%; background: transparent; color: var(--text-muted); border: 1px solid transparent; text-align: left; padding: 10px 10px;
-            border-radius: 6px; cursor: pointer; font-size: 13px; font-family: 'Outfit', sans-serif; transition: 0.2s; margin-bottom: 4px;
-        }
-        .filter-btn:hover { background: rgba(255,255,255,0.05); color: #fff; }
-        .filter-btn.active { background: rgba(248, 151, 20, 0.15); color: var(--primary); font-weight: 600; border-left: 3px solid var(--primary); border-radius: 0 6px 6px 0;}
-        .filter-btn.active .material-symbols-outlined { color: var(--primary); }
-
-        /* Proje Listesi */
-        .project-list { display: none; flex: 1; overflow-y: auto; flex-direction: column; gap: 6px; padding-right: 5px; }
-        .project-list.open { display: flex; }
-        .project-item {
-            background: rgba(255,255,255,0.03); padding: 12px; border-radius: 8px; cursor: pointer;
-            transition: all 0.2s; border-left: 3px solid transparent; display: flex; flex-direction: column; border: 1px solid transparent;
-        }
-        .project-item:hover { background: rgba(255,255,255,0.06); border-left-color: var(--primary); border-color: #333; transform: translateX(2px); }
-        .project-item strong { color: var(--text-main); font-size: 14px; margin-bottom: 4px; font-weight: 600; }
-        .project-item span { color: var(--text-muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
-
-        /* --- HARİTA AYARLARI MENÜSÜ --- */
-        .layer-control-container { position: absolute; top: 20px; right: 20px; z-index: 10; display: flex; flex-direction: column; align-items: flex-end; }
-        .settings-btn { width: 44px; height: 44px; background: var(--bg-glass); border: 1px solid var(--border-glass); border-radius: 50%; color: var(--text-main); display: flex; justify-content: center; align-items: center; cursor: pointer; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 5px 20px rgba(0,0,0,0.5); transition: 0.2s; }
-        .settings-btn .material-symbols-outlined { margin: 0; font-size: 24px; }
-        .settings-btn:hover, .settings-btn.active { background: var(--primary); color: #000; border-color: var(--primary); transform: rotate(30deg); }
-        
-        .layer-content { display: none; margin-top: 12px; background: var(--bg-glass); padding: 20px; border-radius: 12px; border: 1px solid var(--border-glass); width: 180px; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 15px 40px rgba(0,0,0,0.7); animation: fadeDown 0.3s ease; }
-        @keyframes fadeDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
-        .layer-title { color: #fff; font-size: 12px; font-weight: 600; margin-bottom: 16px; letter-spacing: 1px; color: var(--primary); }
-        .layer-group { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; border-bottom: 1px solid #333; padding-bottom: 16px; }
-        .custom-radio { display: flex; align-items: center; color: var(--text-muted); font-size: 13px; cursor: pointer; transition: 0.2s; font-family: 'Outfit', sans-serif;}
-        .custom-radio:hover { color: #fff; }
-        .custom-radio input { display: none; }
-        .radio-mark { width: 16px; height: 16px; border: 2px solid #555; border-radius: 50%; margin-right: 10px; display: inline-block; position: relative; transition: 0.2s; }
-        .custom-radio input:checked + .radio-mark { border-color: var(--primary); }
-        .custom-radio input:checked + .radio-mark::after { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 8px; height: 8px; background: var(--primary); border-radius: 50%; }
-        
-        .switch-wrapper { display: flex; align-items: center; justify-content: space-between; color: var(--text-main); font-size: 13px; font-family: 'Outfit', sans-serif; cursor: pointer; }
-        .switch { position: relative; display: inline-block; width: 36px; height: 20px; }
-        .switch input { opacity: 0; width: 0; height: 0; }
-        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #444; transition: .3s; border-radius: 30px; }
-        .slider:before { position: absolute; content: ""; height: 14px; width: 14px; left: 3px; bottom: 3px; background-color: white; transition: .3s; border-radius: 50%; }
-        .switch input:checked + .slider { background-color: var(--primary); }
-        .switch input:checked + .slider:before { transform: translateX(16px); }
-
-        /* --- POPUP TASARIMI (MODERNİZE EDİLDİ) --- */
-        .mapboxgl-popup-content { background: #161616 !important; color: #fff !important; border: 1px solid #333 !important; padding: 0 !important; border-radius: 12px !important; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.9); width: 280px; max-width: 90vw; font-family: 'Outfit', sans-serif; }
-        .mapboxgl-popup-tip { border-top-color: #161616 !important; }
-        .popup-img { width: 100%; height: 140px; object-fit: cover; display: block; border-bottom: 1px solid #222; }
-        .popup-info { padding: 16px; text-align: left; }
-        .popup-info h3 { margin: 0 0 8px 0; font-size: 16px; font-weight: 600; color: #fff; letter-spacing: 0.5px; }
-        .popup-rating { color: var(--primary); font-size: 14px; margin-bottom: 10px; font-weight: 600; display: flex; align-items: center; gap: 5px; }
-        .popup-rating span { color: #888; font-weight: 400; font-size: 12px; }
-        .popup-desc { font-size: 13px; color: #aaa; margin-bottom: 16px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-weight: 300; }
-        .popup-buttons { display: flex; gap: 8px; }
-        .popup-btn { flex: 1; display: flex; justify-content: center; align-items: center; background: var(--primary); color: #000; text-align: center; padding: 12px 5px; font-weight: 600; text-decoration: none; border-radius: 6px; font-size: 12px; transition: 0.2s; letter-spacing: 0.5px; }
-        .popup-btn .material-symbols-outlined { font-size: 16px; margin-right: 4px; }
-        .popup-btn.route { background: rgba(255,255,255,0.05); color: #fff; border: 1px solid #444; }
-        .popup-btn:hover { background: var(--primary-hover); transform: translateY(-2px); }
-        .popup-btn.route:hover { background: #fff; color: #000; border-color: #fff; }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#11110f">
+<title>MetGeo360° | Konya Sanal Turları</title>
+<meta name="description" content="Konya’daki kafeleri, mağazaları, eğitim kurumlarını, ofisleri ve konutları interaktif 360° sanal turlarla gezin. Mekânları haritada bulun.">
+<meta property="og:title" content="MetGeo360° | Konya Sanal Turları">
+<meta property="og:description" content="Konya’yı 360° keşfedin. Bir mekân seçin, etrafınıza bakın ve sanal tura başlayın.">
+<meta property="og:image" content="https://metgeo360.com/assets/sosyal.jpg">
+<meta property="og:image:alt" content="Konya’da Bubble Bee Tea &amp; Coffee kış bahçesinin 360° turundan bir kare">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/simge.svg">
+<link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/ornek.js"></script>
+<script defer src="assets/panorama.js"></script>
+<script defer src="assets/harita.js"></script>
+<script defer src="assets/site.js"></script>
 </head>
 <body>
-
-    <div class="brand-logo">
-        <img src="logo.png" alt="Logo" onerror="this.style.display='none'">
-        <span>METGEO<b>360</b></span>
+<div id="boot" role="status"><img width="62" height="62" alt="" src="assets/simge.svg">MetGeo360°<noscript>Tur rehberi için JavaScript’i açın. <a href="https://tur.metgeo360.com/bubblebee/index.html">Bubble Bee Tea &amp; Coffee</a></noscript></div>
+<header id="top">
+  <a class="brand" href="#kesfet" aria-label="MetGeo360 ana sayfa"><img width="46" height="46" src="assets/simge.svg" alt="">MetGeo<span>360<sup>°</sup></span></a>
+  <nav id="nav" aria-label="Ana menü">
+    <a href="#kesfet" data-page="kesfet"><i data-ico="compass"></i>Keşfet</a>
+    <a href="#turlar" data-page="turlar"><i data-ico="grid"></i>Tüm turlar</a>
+    <a href="#harita" data-page="harita"><i data-ico="map"></i>Harita</a>
+    <a href="#favoriler" data-page="favoriler"><i data-ico="heart"></i>Favoriler<span id="favNum" hidden></span></a>
+  </nav>
+  <div class="right">
+    <button id="openSearch" class="round glass" aria-label="Tur ara" title="Tur ara"><i data-ico="search"></i></button>
+    <button id="contactBtn" class="glass contactBtn">İletişim <i data-ico="arrowUpRight"></i></button>
+    <button id="menuBtn" class="round glass" aria-label="Menü" aria-expanded="false" aria-controls="nav"><i data-ico="menu"></i></button>
+  </div>
+</header>
+<main>
+<section id="home" aria-label="Sanal tur önizlemesi">
+  <div id="scene" tabindex="0" role="group" aria-label="360 derece önizleme. Sürükleyin veya yön tuşlarıyla etrafa bakın.">
+    <div class="backdrop"></div><div id="cubeRoot"></div>
+  </div>
+  <div class="shade"></div>
+  <div id="hint" hidden>
+    <svg viewBox="0 0 92 55" aria-hidden="true"><path d="M17 22C-9 33 9 45 45 45c36 0 56-12 30-23M35 38l10 7-10 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+    <b>360°</b><span>Sürükle ve keşfet</span>
+  </div>
+  <div class="tools" id="tools" aria-label="Panorama kontrolleri" hidden>
+    <button class="glass round" id="spin" aria-label="Otomatik döndür" title="Otomatik döndür" aria-pressed="false"><i data-ico="rotate"></i></button>
+    <div class="glass zoom">
+      <button id="plus" aria-label="Yakınlaştır" title="Yakınlaştır"><i data-ico="plus"></i></button>
+      <button id="minus" aria-label="Uzaklaştır" title="Uzaklaştır"><i data-ico="minus"></i></button>
     </div>
-
-    <div id="intro-overlay" onclick="closeIntro(false)">
-        <div class="intro-box" onclick="event.stopPropagation()">
-            <span class="intro-close" onclick="closeIntro(false)">×</span>
-            <h2 class="intro-title">METGEO360 PROJE VİZYONU</h2>
-            <div class="intro-text">
-                Web platformumuz şu anda <span style="color: var(--primary); font-weight: bold;">geliştirme</span> sürecindedir. İncelemekte olduğunuz bu sürüm, projelerimizi önizlemeniz amacıyla hazırlanmış bir <strong style="color: var(--primary);">DEMO</strong> versiyondur.
-                <br><br>
-                İşletmeleriniz, projeleriniz ve size özel çalışmalar yakında burada yayınlanacaktır.
-                <br><br>
-                Hem sosyal etkileşim kurabileceğiniz, hem de öncelikle <strong>Sanal Konya Turu</strong> ve ilerleyen süreçte tüm Türkiye'yi kapsayan dijital deneyimler yaşayabileceğiniz devasa bir platforma hazırlanıyoruz.
-            </div>
-            <button class="intro-btn" onclick="closeIntro(true)">Anladım, Bir Daha Gösterme</button>
-            <div class="intro-footer">
-                <p>BU BİR <strong style="color: #fff;">METEHAN HARİTA MÜHENDİSLİK</strong> KURULUŞUDUR.</p>
-                <p style="margin-top:8px; color:#aaa;">Hamzaoğlu Mah. Büyük Kumköprü Cad. No:127/E Karatay/KONYA</p>
-                <a href="tel:05324666383" class="intro-contact">0 532 466 63 83</a>
-            </div>
-        </div>
+    <button class="glass round" id="focus" aria-label="Tam ekran" title="Tam ekran"><i data-ico="expand"></i></button>
+  </div>
+  <div id="info">
+    <div class="meta"><span class="kind" id="kind"></span><span class="dot"></span><button id="where" title="Haritada göster"><i data-ico="pin"></i><span id="place"></span></button></div>
+    <h1 id="heading" aria-live="polite"></h1>
+    <div class="actions">
+      <button class="primary" id="start"><i data-ico="play"></i>Turu başlat</button>
+      <button class="round glass" id="favorite" aria-label="Favorilere ekle" title="Favorilere ekle"><i data-ico="heart"></i></button>
+      <button class="round glass" id="share" title="Paylaş" aria-label="Paylaş"><i data-ico="share"></i></button>
     </div>
-
-    <div class="sidebar-wrapper" id="sidebarWrapper">
-        <div class="sidebar-panel">
-            
-            <input type="text" id="searchInput" class="search-input" placeholder="İşletme Ara..." onkeyup="searchProjects()">
-            
-            <button class="accordion-btn" onclick="toggleCategories()">KATEGORİLER <span class="material-symbols-outlined" id="accIcon">keyboard_arrow_down</span></button>
-            <div class="category-list" id="categoryList">
-                <button class="filter-btn active" onclick="filterCategory('tumu', this)"><span class="material-symbols-outlined">language</span> Tüm Projeler</button>
-                <button class="filter-btn" onclick="filterCategory('egitim', this)"><span class="material-symbols-outlined">school</span> Eğitim</button>
-                <button class="filter-btn" onclick="filterCategory('saglik', this)"><span class="material-symbols-outlined">local_hospital</span> Sağlık</button>
-                <button class="filter-btn" onclick="filterCategory('isletme', this)"><span class="material-symbols-outlined">business_center</span> İşletme</button>
-                <button class="filter-btn" onclick="filterCategory('emlak', this)"><span class="material-symbols-outlined">real_estate_agent</span> Emlak</button>
-                <button class="filter-btn" onclick="filterCategory('kultur', this)"><span class="material-symbols-outlined">museum</span> Kültür</button>
-                <button class="filter-btn" onclick="filterCategory('otel', this)"><span class="material-symbols-outlined">hotel</span> Otel</button>
-                <button class="filter-btn" onclick="filterCategory('magaza', this)"><span class="material-symbols-outlined">storefront</span> Mağaza</button>
-                <button class="filter-btn" onclick="filterCategory('diger', this)"><span class="material-symbols-outlined">push_pin</span> Diğer</button>
-            </div>
-
-            <button class="accordion-btn secondary" onclick="toggleProjectList()" style="margin-top: 10px;">PROJE REHBERİ <span class="material-symbols-outlined" id="listIcon">keyboard_arrow_down</span></button>
-            <div class="project-list" id="projectList">
-                </div>
-
-        </div>
-        <div class="sidebar-toggle-btn" onclick="toggleSidebar()">
-            <span class="material-symbols-outlined" id="sidebarArrow">chevron_right</span>
-        </div>
+  </div>
+  <div id="rail">
+    <div class="rail-head">
+      <button id="railToggle" aria-expanded="true" aria-controls="strip"><span id="railName">Sanal turlar</span><i data-ico="down"></i></button>
+      <div class="step">
+        <div class="progress"><b id="num">01</b><div><span id="meter"></span></div><span id="total"></span></div>
+        <button class="glass round" id="prev" aria-label="Önceki tur"><i data-ico="left"></i></button>
+        <button class="glass round" id="next" aria-label="Sonraki tur"><i data-ico="right"></i></button>
+      </div>
     </div>
-
-    <div class="layer-control-container">
-        <div class="settings-btn" onclick="toggleMenu(this)"><span class="material-symbols-outlined">layers</span></div>
-        <div class="layer-content" id="layerMenu">
-            <div class="layer-title">HARİTA ALTLIĞI</div>
-            <div class="layer-group">
-                <label class="custom-radio">
-                    <input type="radio" name="style" value="satellite-streets-v12" checked onclick="changeStyle(this.value)">
-                    <span class="radio-mark"></span> Uydu (Hibrit)
-                </label>
-                <label class="custom-radio">
-                    <input type="radio" name="style" value="dark-v11" onclick="changeStyle(this.value)">
-                    <span class="radio-mark"></span> Gece Modu
-                </label>
-                <label class="custom-radio">
-                    <input type="radio" name="style" value="light-v11" onclick="changeStyle(this.value)">
-                    <span class="radio-mark"></span> Sade (2D)
-                </label>
-            </div>
-            <label class="switch-wrapper">
-                3D Binalar
-                <div class="switch">
-                    <input type="checkbox" id="buildingToggle" checked onclick="toggleBuildings()">
-                    <span class="slider"></span>
-                </div>
-            </label>
-        </div>
-    </div>
-
+    <div id="strip" aria-label="Tur seçimi"></div>
+  </div>
+</section>
+<section id="directory" hidden>
+  <div id="panel">
+    <div class="panel-title"><h1 id="dirTitle">Tüm turlar</h1><span id="count" aria-live="polite"></span></div>
+    <div class="search"><i data-ico="search"></i><input id="query" type="search" placeholder="Mekân, kategori veya şehir ara" aria-label="Mekân, kategori veya şehir ara" autocomplete="off"></div>
+    <div class="filters" id="filters" aria-label="Kategoriler"></div>
+    <p id="warning" hidden></p>
+    <div id="list"></div>
+  </div>
+  <div id="mapArea" hidden>
     <div id="map"></div>
-
-    <script>
-        // Lütfen Mapbox panelinden bu token'a URL kısıtlaması ekle!
-        mapboxgl.accessToken = 'pk.eyJ1IjoibWFwZ2VvMzYwIiwiYSI6ImNtbDVzcWw0azA0aWIza3NjMTZoZ21rOWwifQ.agrbCVkuqhdshT8Yy6HuSw';
-
-        let allGeojsonData = null; 
-        let geojsonData = null; 
-
-        document.addEventListener("DOMContentLoaded", () => {
-            if(localStorage.getItem('hideIntro') === 'true') {
-                document.getElementById('intro-overlay').style.display = 'none';
-            }
-        });
-
-        function toggleMenu(btn) {
-            const menu = document.getElementById('layerMenu');
-            if (menu.style.display === 'block') { menu.style.display = 'none'; btn.classList.remove('active'); }
-            else { menu.style.display = 'block'; btn.classList.add('active'); }
-        }
-
-        function toggleSidebar() {
-            const wrapper = document.getElementById('sidebarWrapper');
-            const arrow = document.getElementById('sidebarArrow');
-            if (wrapper.classList.contains('open')) {
-                wrapper.classList.remove('open'); arrow.innerHTML = 'chevron_right';
-            } else {
-                wrapper.classList.add('open'); arrow.innerHTML = 'chevron_left';
-            }
-        }
-
-        function toggleCategories() {
-            const list = document.getElementById('categoryList');
-            const icon = document.getElementById('accIcon');
-            if (list.classList.contains('open')) { list.classList.remove('open'); icon.innerHTML = 'keyboard_arrow_down'; } 
-            else { list.classList.add('open'); icon.innerHTML = 'keyboard_arrow_up'; }
-        }
-
-        function toggleProjectList() {
-            const list = document.getElementById('projectList');
-            const icon = document.getElementById('listIcon');
-            if (list.classList.contains('open')) { list.classList.remove('open'); icon.innerHTML = 'keyboard_arrow_down'; } 
-            else { list.classList.add('open'); icon.innerHTML = 'keyboard_arrow_up'; }
-        }
-
-        function closeIntro(forever) {
-            if(forever) localStorage.setItem('hideIntro', 'true');
-            const overlay = document.getElementById('intro-overlay');
-            overlay.style.opacity = '0';
-            setTimeout(() => { overlay.style.display = 'none'; }, 500);
-        }
-
-        const map = new mapboxgl.Map({
-            container: 'map',
-            style: 'mapbox://styles/mapbox/satellite-streets-v12',
-            center: [32.4931, 37.8746],
-            zoom: 6,
-            pitch: 40,
-            antialias: true 
-        });
-
-        map.addControl(new mapboxgl.NavigationControl(), 'bottom-right');
-
-        const size = 150;
-        const pulsingDot = {
-            width: size, height: size,
-            data: new Uint8Array(size * size * 4),
-            onAdd: function () {
-                const canvas = document.createElement('canvas');
-                canvas.width = this.width; canvas.height = this.height;
-                this.context = canvas.getContext('2d', { willReadFrequently: true });
-            },
-            render: function () {
-                const duration = 2000;
-                const t = (performance.now() % duration) / duration;
-                const radius = (size / 2) * 0.3;
-                const outerRadius = (size / 2) * 0.7 * t + radius;
-                const context = this.context;
-                context.clearRect(0, 0, this.width, this.height);
-                context.beginPath(); context.arc(this.width / 2, this.height / 2, outerRadius, 0, Math.PI * 2);
-                context.fillStyle = `rgba(248, 151, 20, ${1 - t})`; context.fill();
-                context.beginPath(); context.arc(this.width / 2, this.height / 2, radius, 0, Math.PI * 2);
-                context.fillStyle = '#000000'; context.strokeStyle = '#F89714'; context.lineWidth = 4;
-                context.fill(); context.stroke();
-                this.data = context.getImageData(0, 0, this.width, this.height).data;
-                map.triggerRepaint(); return true;
-            }
-        };
-
-        map.on('style.load', () => {
-            map.setFog({ 'range': [1, 10], 'color': '#000', 'horizon-blend': 0.1 });
-            map.addSource('mapbox-dem', { 'type': 'raster-dem', 'url': 'mapbox://mapbox.mapbox-terrain-dem-v1', 'tileSize': 512, 'maxzoom': 14 });
-            map.setTerrain({ 'source': 'mapbox-dem', 'exaggeration': 1.5 });
-            if (!map.hasImage('pulsing-dot')) map.addImage('pulsing-dot', pulsingDot, { pixelRatio: 2 });
-            if(document.getElementById('buildingToggle').checked) add3DBuildings();
-
-            if (geojsonData) { setupMapLayers(); } else { fetchData(); }
-        });
-
-        function fetchData() {
-            fetch('tours.json')
-                .then(res => {
-                    if (!res.ok) throw new Error("Sunucu JSON dosyasını bulamadı (404)");
-                    return res.json();
-                })
-                .then(data => {
-                    const features = data.map(tur => {
-                        let lat = parseFloat(tur.lat); 
-                        let lng = parseFloat(tur.lng);
-                        return {
-                            'type': 'Feature', 'geometry': { 'type': 'Point', 'coordinates': [lng, lat] },
-                            'properties': { 
-                                'title': tur.isim, 'image': tur.resim, 'url': tur.url,
-                                'description': tur.aciklama || 'Açıklama girilmemiştir.', 'rating': tur.puan || '5.0',
-                                'category': tur.kategori || 'diger', 'lat': lat, 'lng': lng
-                            }
-                        };
-                    });
-                    allGeojsonData = { 'type': 'FeatureCollection', 'features': features };
-                    geojsonData = allGeojsonData;
-                    setupMapLayers();
-                    renderProjectList(features); 
-                })
-                .catch(err => {
-                    console.error("Kritik JSON Hatası:", err);
-                    alert("SİSTEM UYARISI: tours.json dosyası okunamıyor!");
-                });
-        }
-
-        function renderProjectList(features) {
-            const listContainer = document.getElementById('projectList');
-            listContainer.innerHTML = ''; 
-            const sortedFeatures = [...features].sort((a, b) => a.properties.title.localeCompare(b.properties.title));
-
-            sortedFeatures.forEach(f => {
-                const props = f.properties;
-                const div = document.createElement('div');
-                div.className = 'project-item';
-                div.innerHTML = `<strong>${props.title}</strong><span>${props.category}</span>`;
-                div.onclick = () => openProjectPopup(props); 
-                listContainer.appendChild(div);
-            });
-        }
-
-        function searchProjects() {
-            const query = document.getElementById('searchInput').value.toLowerCase();
-            const filtered = allGeojsonData.features.filter(f => 
-                f.properties.title.toLowerCase().includes(query) || 
-                f.properties.category.toLowerCase().includes(query)
-            );
-            renderProjectList(filtered);
-        }
-
-        function filterCategory(category, btnElement) {
-            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
-            btnElement.classList.add('active');
-
-            if (category === 'tumu') {
-                geojsonData = allGeojsonData;
-                renderProjectList(allGeojsonData.features);
-            } else {
-                const filteredFeatures = allGeojsonData.features.filter(f => f.properties.category === category);
-                geojsonData = { 'type': 'FeatureCollection', 'features': filteredFeatures };
-                renderProjectList(filteredFeatures); 
-            }
-
-            if (map.getSource('points')) { map.getSource('points').setData(geojsonData); }
-        }
-
-        function openProjectPopup(props) {
-            const coordinates = [props.lng, props.lat];
-            map.flyTo({ center: coordinates, zoom: 16, pitch: 50 });
-
-            const popups = document.getElementsByClassName('mapboxgl-popup');
-            if (popups[0]) popups[0].remove();
-
-            const score = parseFloat(props.rating) || 5;
-            const stars = '★'.repeat(Math.round(score)) + '☆'.repeat(5 - Math.round(score));
-            const routeUrl = `https://www.google.com/maps/dir/?api=1&destination=${props.lat},${props.lng}`;
-
-            new mapboxgl.Popup({ offset: 15, closeButton: false, maxWidth: '300px' })
-                .setLngLat(coordinates)
-                .setHTML(`
-                    <img src="${props.image}" class="popup-img">
-                    <div class="popup-info">
-                        <h3>${props.title}</h3>
-                        <div class="popup-rating">${stars} <span>(${score.toFixed(1)})</span></div>
-                        <div class="popup-desc">${props.description}</div>
-                        <div class="popup-buttons">
-                            <a href="${props.url}" class="popup-btn" target="_blank"><span class="material-symbols-outlined">360</span> GİT</a>
-                            <a href="${routeUrl}" class="popup-btn route" target="_blank"><span class="material-symbols-outlined">directions_car</span> TARİF</a>
-                        </div>
-                    </div>
-                `).addTo(map);
-
-            if (window.innerWidth < 768) { 
-                const wrapper = document.getElementById('sidebarWrapper');
-                const arrow = document.getElementById('sidebarArrow');
-                if (wrapper.classList.contains('open')) {
-                    wrapper.classList.remove('open');
-                    arrow.innerHTML = 'chevron_right';
-                }
-            }
-        }
-
-        function setupMapLayers() {
-            if (!map.getSource('points')) { map.addSource('points', { 'type': 'geojson', 'data': geojsonData, 'cluster': true, 'clusterMaxZoom': 14, 'clusterRadius': 50 }); }
-            if (!map.getLayer('clusters')) {
-                map.addLayer({
-                    id: 'clusters', type: 'circle', source: 'points', filter: ['has', 'point_count'],
-                    paint: { 'circle-color': ['step', ['get', 'point_count'], '#F89714', 10, '#e74c3c', 30, '#8e44ad'], 'circle-radius': ['step', ['get', 'point_count'], 20, 10, 30, 30, 40], 'circle-stroke-width': 2, 'circle-stroke-color': '#fff' }
-                });
-                map.addLayer({
-                    id: 'cluster-count', type: 'symbol', source: 'points', filter: ['has', 'point_count'],
-                    layout: { 'text-field': '{point_count_abbreviated}', 'text-font': ['DIN Offc Pro Medium', 'Arial Unicode MS Bold'], 'text-size': 14 },
-                    paint: { 'text-color': '#ffffff' }
-                });
-                map.addLayer({
-                    'id': 'unclustered-point', 'type': 'symbol', 'source': 'points', 'filter': ['!', ['has', 'point_count']],
-                    'layout': { 'icon-image': 'pulsing-dot', 'icon-allow-overlap': true }
-                });
-                map.on('click', 'clusters', (e) => {
-                    const features = map.queryRenderedFeatures(e.point, { layers: ['clusters'] });
-                    const clusterId = features[0].properties.cluster_id;
-                    map.getSource('points').getClusterExpansionZoom(clusterId, (err, zoom) => { if (err) return; map.easeTo({ center: features[0].geometry.coordinates, zoom: zoom }); });
-                });
-                map.on('click', 'unclustered-point', (e) => {
-                    const props = e.features[0].properties; openProjectPopup(props); 
-                });
-                map.on('mouseenter', 'clusters', () => { map.getCanvas().style.cursor = 'pointer'; });
-                map.on('mouseleave', 'clusters', () => { map.getCanvas().style.cursor = ''; });
-                map.on('mouseenter', 'unclustered-point', () => { map.getCanvas().style.cursor = 'pointer'; });
-                map.on('mouseleave', 'unclustered-point', () => { map.getCanvas().style.cursor = ''; });
-            }
-        }
-
-        function add3DBuildings() {
-            if (map.getLayer('3d-buildings')) return;
-            const layers = map.getStyle().layers;
-            const labelLayerId = layers.find((l) => l.type === 'symbol' && l.layout['text-field']);
-            const insertBefore = labelLayerId ? labelLayerId.id : undefined;
-            map.addLayer({
-                'id': '3d-buildings', 'source': 'composite', 'source-layer': 'building',
-                'filter': ['==', 'extrude', 'true'], 'type': 'fill-extrusion', 'minzoom': 13,
-                'paint': { 'fill-extrusion-color': '#aaa', 'fill-extrusion-height': ['get', 'height'], 'fill-extrusion-base': ['get', 'min_height'], 'fill-extrusion-opacity': 0.8 }
-            }, insertBefore);
-        }
-
-        function toggleBuildings() {
-            const isChecked = document.getElementById('buildingToggle').checked;
-            if (isChecked) { add3DBuildings(); map.setLayoutProperty('3d-buildings', 'visibility', 'visible'); }
-            else { if(map.getLayer('3d-buildings')) map.setLayoutProperty('3d-buildings', 'visibility', 'none'); }
-        }
-
-        function changeStyle(styleID) { map.setStyle('mapbox://styles/mapbox/' + styleID); }
-    </script>
+    <div id="mapTools">
+      <button class="glass round" id="fit" aria-label="Tüm sonuçları haritada göster" title="Tüm sonuçları göster"><i data-ico="locate"></i></button>
+      <button class="glass round" id="layers" aria-label="Harita ayarları" aria-expanded="false" title="Harita ayarları"><i data-ico="layers"></i></button>
+    </div>
+    <div id="layerPanel" class="glass" hidden>
+      <label><input type="radio" name="layer" value="satellite-streets-v12" checked> Uydu</label>
+      <label><input type="radio" name="layer" value="dark-v11"> Gece</label>
+      <label><input type="radio" name="layer" value="light-v11"> Sade</label>
+      <label><input type="checkbox" id="buildings" checked> 3B binalar</label>
+    </div>
+    <div id="mapNotice" role="status" hidden></div>
+    <article id="mapDetail" hidden></article>
+  </div>
+</section>
+</main>
+<dialog id="contact" aria-labelledby="contactHeading">
+  <button class="glass round close" aria-label="Kapat"><i data-ico="x"></i></button>
+  <img src="assets/simge.svg" width="54" height="54" alt="">
+  <h2 id="contactHeading">İletişim</h2>
+  <p>Mekânınızı MetGeo360’ta tanıtmak veya 360° çekim hakkında bilgi almak için bizi arayın.</p>
+  <a class="primary" href="tel:+905324666383"><i data-ico="phone"></i>0 532 466 63 83</a>
+  <address><b>Metehan Harita Mühendislik</b><br>Hamzaoğlu Mah. Büyük Kumköprü Cad. No. 127/E<br>Karatay, Konya</address>
+</dialog>
+<dialog id="shareBox" aria-labelledby="shareTitle">
+  <button class="glass round close" aria-label="Kapat"><i data-ico="x"></i></button>
+  <h2 id="shareTitle">Turu paylaş</h2><p id="shareName"></p>
+  <input readonly id="url" aria-label="Tur bağlantısı"><button class="primary" id="copy"><i data-ico="copy"></i>Bağlantıyı kopyala</button>
+</dialog>
+<dialog id="player" aria-labelledby="playerTitle">
+  <div id="playerBar">
+    <button class="glass round close" title="Geri dön" aria-label="Geri dön"><i data-ico="left"></i></button>
+    <b id="playerTitle"></b>
+    <a id="route" target="_blank" rel="noopener" aria-label="Yol tarifi" title="Yol tarifi"><i data-ico="route"></i><span>Yol tarifi</span></a>
+    <a id="external" target="_blank" rel="noopener" aria-label="Yeni sekmede aç" title="Yeni sekmede aç"><i data-ico="arrowUpRight"></i><span>Yeni sekme</span></a>
+  </div>
+  <div id="frame"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
 </body>
 </html>
