@@ -20,6 +20,46 @@ window.ornekTurlar = [
     }
   },
   {
+    "id": "narin",
+    "isim": "Narin Mobilya",
+    "kisa": "Narin Mobilya",
+    "kategori": "magaza",
+    "tip": "Mobilya",
+    "sehir": "Karatay, Konya",
+    "aciklama": "Sedirler Caddesi’ndeki mağazada oturma gruplarını, yemek odalarını ve yatak odası takımlarını yakından inceleyin.",
+    "lat": 37.8874174,
+    "lng": 32.5310831,
+    "url": "https://tur.metgeo360.com/narin/index.htm",
+    "resim": "https://tur.metgeo360.com/narin/socialThumbnail.jpg",
+    "kart": "assets/narin/kart.webp",
+    "panorama": {
+      "klasor": "assets/narin",
+      "yon": -76,
+      "egim": -9,
+      "aci": 98
+    }
+  },
+  {
+    "id": "ladik",
+    "isim": "Ladik Mahallesi",
+    "kisa": "Ladik Mahallesi",
+    "kategori": "kultur",
+    "tip": "Mahalle",
+    "sehir": "Sarayönü, Konya",
+    "aciklama": "Sarayönü’nün Ladik Mahallesi’ni havadan izleyin, sokaklarını ve tarihî yapılarını gezin.",
+    "lat": 38.191092,
+    "lng": 32.374124,
+    "url": "https://tur.metgeo360.com/metehan/index.htm",
+    "resim": "https://tur.metgeo360.com/metehan/socialThumbnail.jpg",
+    "kart": "assets/ladik/kart.webp",
+    "panorama": {
+      "klasor": "assets/ladik",
+      "yon": -18,
+      "egim": -8,
+      "aci": 99
+    }
+  },
+  {
     "id": "villa",
     "isim": "Villa Lavin",
     "kisa": "Villa Lavin",
