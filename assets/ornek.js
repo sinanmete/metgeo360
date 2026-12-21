@@ -20,6 +20,26 @@ window.ornekTurlar = [
     }
   },
   {
+    "id": "noble",
+    "url": "https://tur.metgeo360.com/noble/index.htm",
+    "isim": "Nobble surface desing",
+    "kisa": "Noble",
+    "sehir": "Konya",
+    "kategori": "diger",
+    "tip": "Fabrika",
+    "aciklama": "",
+    "lat": 37.8769769,
+    "lng": 32.5552635,
+    "kart": "assets/noble/kart.webp",
+    "panorama": {
+      "klasor": "assets/noble",
+      "yon": 0,
+      "egim": -6,
+      "aci": 96
+    },
+    "resim": "https://tur.metgeo360.com/noble/thumbnail.png"
+  },
+  {
     "id": "narin",
     "isim": "Narin Mobilya",
     "kisa": "Narin Mobilya",
