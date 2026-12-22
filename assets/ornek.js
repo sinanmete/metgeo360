@@ -20,6 +20,26 @@ window.ornekTurlar = [
     }
   },
   {
+    "id": "noble-360-web",
+    "url": "https://tur.metgeo360.com/noble-360-web/index.htm",
+    "isim": "Noble Surface Design | 360° Showroom",
+    "kisa": "Noble Surface Design | 360° Showroom",
+    "sehir": "Konya",
+    "kategori": "magaza",
+    "tip": "",
+    "aciklama": "Mağazayı bölüm bölüm gezin ve sergilenen ürünleri farklı açılardan inceleyin.",
+    "lat": 37.866464,
+    "lng": 32.5579572,
+    "kart": "assets/noble-360-web/kart.webp",
+    "panorama": {
+      "klasor": "assets/noble-360-web",
+      "yon": -10,
+      "egim": -5,
+      "aci": 96
+    },
+    "resim": "https://tur.metgeo360.com/noble-360-web/assets/showroom.webp"
+  },
+  {
     "id": "noble",
     "url": "https://tur.metgeo360.com/noble/index.htm",
     "isim": "Nobble Surface Design",
